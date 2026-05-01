@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ─── Reset & Variables ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #050a0e;
+  --surface: #0b1318;
+  --surface-2: #101c24;
+  --border: #1e3340;
+  --neon: #00ffe0;
+  --neon-dim: rgba(0, 255, 224, 0.12);
+  --neon-mid: rgba(0, 255, 224, 0.35);
+  --gold: #ffc857;
+  --gold-dim: rgba(255, 200, 87, 0.1);
+  --pass: #00e676;
+  --pass-dim: rgba(0, 230, 118, 0.1);
+  --fail: #ff4d6d;
+  --fail-dim: rgba(255, 77, 109, 0.1);
+  --text: #cce8f4;
+  --text-muted: #4a7a94;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ─── Grid background ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 224, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 224, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ─── Floating orb glow ─── */
+body::after {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -20%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(ellipse, rgba(0, 255, 224, 0.04) 0%, transparent 65%);
+  z-index: 0;
+  pointer-events: none;
+  animation: orb-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes orb-drift {
+  0% { transform: translate(0) scale(1); }
+  100% { transform: translate(10vw, 8vh) scale(1.1); }
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); }
+::-webkit-scrollbar-thumb:hover { background: var(--neon-mid); }
+
+/* ─── Selection ─── */
+::selection {
+  background: var(--neon);
+  color: var(--bg);
+}
